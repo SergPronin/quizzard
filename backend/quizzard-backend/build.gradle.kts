@@ -55,3 +55,7 @@ allOpen {
 tasks.withType<Test> {
 	useJUnitPlatform()
 }
+
+tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
+	workingDir = rootProject.projectDir.parentFile.parentFile
+}
