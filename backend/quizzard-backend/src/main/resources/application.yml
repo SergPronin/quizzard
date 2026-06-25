@@ -10,3 +10,10 @@ spring:
 
   flyway:
     enabled: true
+
+app:
+  jwt:
+    secret: quizzard-dev-secret-key-change-in-production-min-32-chars
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000
