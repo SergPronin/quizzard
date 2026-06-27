@@ -33,6 +33,18 @@ class GlobalExceptionHandler {
             .status(HttpStatus.UNAUTHORIZED)
             .body(ErrorResponse(message = "Неверный email или пароль"))
 
+    @ExceptionHandler(QuizNotFoundException::class)
+    fun handleQuizNotFound(ex: QuizNotFoundException): ResponseEntity<ErrorResponse> =
+        ResponseEntity
+            .status(HttpStatus.NOT_FOUND)
+            .body(ErrorResponse(message = ex.message ?: "Тест не найден"))
+
+    @ExceptionHandler(InvalidQuizStructureException::class)
+    fun handleInvalidQuizStructure(ex: InvalidQuizStructureException): ResponseEntity<ErrorResponse> =
+        ResponseEntity
+            .status(HttpStatus.BAD_REQUEST)
+            .body(ErrorResponse(message = ex.message ?: "Некорректная структура теста"))
+
     @ExceptionHandler(Exception::class)
     fun handleGeneric(ex: Exception): ResponseEntity<ErrorResponse> =
         ResponseEntity
