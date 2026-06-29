@@ -1,6 +1,5 @@
 package ru.pronin_s_v.quizzardbackend.service
 
-import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import ru.pronin_s_v.quizzardbackend.domain.entity.AnswerOption
@@ -63,17 +62,13 @@ class QuizService(
         quizRepository.delete(quiz)
     }
 
+    private fun getCurrentUser(): User =
+        SecurityHelper.getCurrentUser(userRepository)
+
     private fun findOwnedQuiz(id: Long): Quiz {
         val ownerId = getCurrentUser().id!!
         return quizRepository.findByIdAndOwnerId(id, ownerId)
             .orElseThrow { QuizNotFoundException(id) }
-    }
-
-    private fun getCurrentUser(): User {
-        val email = SecurityContextHolder.getContext().authentication?.name
-            ?: throw InvalidQuizStructureException("Пользователь не авторизован")
-        return userRepository.findByEmail(email)
-            .orElseThrow { InvalidQuizStructureException("Пользователь не найден") }
     }
 
     private fun validateQuizStructure(questions: List<QuestionRequest>) {

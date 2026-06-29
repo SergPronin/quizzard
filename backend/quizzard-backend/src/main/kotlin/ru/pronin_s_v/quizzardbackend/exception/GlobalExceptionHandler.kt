@@ -45,6 +45,30 @@ class GlobalExceptionHandler {
             .status(HttpStatus.BAD_REQUEST)
             .body(ErrorResponse(message = ex.message ?: "Некорректная структура теста"))
 
+    @ExceptionHandler(InvitationNotFoundException::class)
+    fun handleInvitationNotFound(ex: InvitationNotFoundException): ResponseEntity<ErrorResponse> =
+        ResponseEntity
+            .status(HttpStatus.NOT_FOUND)
+            .body(ErrorResponse(message = ex.message ?: "Приглашение не найдено"))
+
+    @ExceptionHandler(AttemptNotFoundException::class)
+    fun handleAttemptNotFound(ex: AttemptNotFoundException): ResponseEntity<ErrorResponse> =
+        ResponseEntity
+            .status(HttpStatus.NOT_FOUND)
+            .body(ErrorResponse(message = ex.message ?: "Результат не найден"))
+
+    @ExceptionHandler(InvitationAlreadyUsedException::class)
+    fun handleInvitationAlreadyUsed(ex: InvitationAlreadyUsedException): ResponseEntity<ErrorResponse> =
+        ResponseEntity
+            .status(HttpStatus.CONFLICT)
+            .body(ErrorResponse(message = ex.message ?: "Приглашение уже использовано"))
+
+    @ExceptionHandler(InvalidAttemptException::class)
+    fun handleInvalidAttempt(ex: InvalidAttemptException): ResponseEntity<ErrorResponse> =
+        ResponseEntity
+            .status(HttpStatus.BAD_REQUEST)
+            .body(ErrorResponse(message = ex.message ?: "Некорректные ответы"))
+
     @ExceptionHandler(Exception::class)
     fun handleGeneric(ex: Exception): ResponseEntity<ErrorResponse> =
         ResponseEntity

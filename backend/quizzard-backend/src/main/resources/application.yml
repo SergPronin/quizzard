@@ -17,3 +17,5 @@ app:
     expiration-ms: 86400000
   cors:
     allowed-origins: http://localhost:5173,http://localhost:3000
+  invitation:
+    base-url: http://localhost:5173/take
