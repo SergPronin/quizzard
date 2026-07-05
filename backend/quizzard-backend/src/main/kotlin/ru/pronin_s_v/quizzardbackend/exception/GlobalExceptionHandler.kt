@@ -55,6 +55,12 @@ class GlobalExceptionHandler {
     fun handleAttemptNotFound(ex: AttemptNotFoundException): ResponseEntity<ErrorResponse> =
         ResponseEntity
             .status(HttpStatus.NOT_FOUND)
+            .body(ErrorResponse(message = ex.message ?: "Попытка не найдена"))
+
+    @ExceptionHandler(ResultNotFoundException::class)
+    fun handleResultNotFound(ex: ResultNotFoundException): ResponseEntity<ErrorResponse> =
+        ResponseEntity
+            .status(HttpStatus.NOT_FOUND)
             .body(ErrorResponse(message = ex.message ?: "Результат не найден"))
 
     @ExceptionHandler(InvitationAlreadyUsedException::class)

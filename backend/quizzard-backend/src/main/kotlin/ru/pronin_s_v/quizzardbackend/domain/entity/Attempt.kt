@@ -12,6 +12,7 @@ import jakarta.persistence.ManyToOne
 import jakarta.persistence.OneToMany
 import jakarta.persistence.Table
 import java.time.LocalDateTime
+import java.util.UUID
 
 @Entity
 @Table(name = "attempts")
@@ -42,6 +43,9 @@ class Attempt(
 
     @Column(name = "completed_at", nullable = false)
     val completedAt: LocalDateTime = LocalDateTime.now(),
+
+    @Column(name = "result_token", nullable = false, unique = true)
+    val resultToken: String = UUID.randomUUID().toString(),
 
     @OneToMany(mappedBy = "attempt", cascade = [CascadeType.ALL], orphanRemoval = true)
     var answers: MutableList<AttemptAnswer> = mutableListOf(),

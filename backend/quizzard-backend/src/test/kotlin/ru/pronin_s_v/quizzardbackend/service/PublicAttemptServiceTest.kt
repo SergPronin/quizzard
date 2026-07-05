@@ -53,6 +53,7 @@ class PublicAttemptServiceTest {
                     participantEmail = attempt.participantEmail,
                     correctCount = attempt.correctCount,
                     totalCount = attempt.totalCount,
+                    resultToken = "result-token-abc",
                     answers = attempt.answers,
                 )
             }
@@ -68,7 +69,7 @@ class PublicAttemptServiceTest {
             ),
         )
 
-        assertEquals(99L, result.attemptId)
+        assertEquals("result-token-abc", result.resultToken)
         assertEquals(1, result.correctCount)
         assertEquals(1, result.totalCount)
         assertEquals("Гость", result.participantName)

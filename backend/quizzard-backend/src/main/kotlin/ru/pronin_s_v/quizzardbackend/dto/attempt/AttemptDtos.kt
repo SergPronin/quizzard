@@ -31,7 +31,7 @@ data class AttemptAnswerResultResponse(
 )
 
 data class AttemptResultResponse(
-    val attemptId: Long,
+    val resultToken: String,
     val quizTitle: String,
     val participantName: String,
     val participantEmail: String?,
@@ -39,4 +39,32 @@ data class AttemptResultResponse(
     val totalCount: Int,
     val completedAt: String,
     val answers: List<AttemptAnswerResultResponse>,
+)
+
+data class AttemptDetailResponse(
+    val attemptId: Long,
+    val quizId: Long,
+    val quizTitle: String,
+    val participantName: String,
+    val participantEmail: String?,
+    val correctCount: Int,
+    val totalCount: Int,
+    val completedAt: String,
+    val answers: List<AttemptAnswerResultResponse>,
+)
+
+data class AttemptSummaryResponse(
+    val attemptId: Long,
+    val participantName: String,
+    val participantEmail: String?,
+    val correctCount: Int,
+    val totalCount: Int,
+    val completedAt: String,
+)
+
+data class QuizStatsResponse(
+    val quizId: Long,
+    val title: String,
+    val totalAttempts: Int,
+    val averageScorePercent: Double,
 )

@@ -14,10 +14,10 @@ import ru.pronin_s_v.quizzardbackend.dto.invitation.InvitationPreviewResponse
 import ru.pronin_s_v.quizzardbackend.dto.invitation.PublicAnswerOptionResponse
 import ru.pronin_s_v.quizzardbackend.dto.invitation.PublicQuestionResponse
 import ru.pronin_s_v.quizzardbackend.dto.invitation.PublicQuizResponse
-import ru.pronin_s_v.quizzardbackend.exception.AttemptNotFoundException
 import ru.pronin_s_v.quizzardbackend.exception.InvalidAttemptException
 import ru.pronin_s_v.quizzardbackend.exception.InvitationAlreadyUsedException
 import ru.pronin_s_v.quizzardbackend.exception.InvitationNotFoundException
+import ru.pronin_s_v.quizzardbackend.exception.ResultNotFoundException
 import ru.pronin_s_v.quizzardbackend.repository.AttemptRepository
 import ru.pronin_s_v.quizzardbackend.repository.InvitationRepository
 import java.time.LocalDateTime
@@ -90,9 +90,9 @@ class PublicAttemptService(
     }
 
     @Transactional(readOnly = true)
-    fun getAttemptResult(attemptId: Long): AttemptResultResponse {
-        val attempt = attemptRepository.findById(attemptId)
-            .orElseThrow { AttemptNotFoundException(attemptId) }
+    fun getAttemptResult(resultToken: String): AttemptResultResponse {
+        val attempt = attemptRepository.findByResultToken(resultToken)
+            .orElseThrow { ResultNotFoundException() }
         return attempt.toResultResponse()
     }
 
@@ -155,7 +155,7 @@ class PublicAttemptService(
     private fun Attempt.toResultResponse(): AttemptResultResponse {
         val quiz = this.quiz
         return AttemptResultResponse(
-            attemptId = id!!,
+            resultToken = resultToken,
             quizTitle = quiz.title,
             participantName = participantName,
             participantEmail = participantEmail,

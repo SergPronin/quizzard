@@ -31,7 +31,7 @@ class PublicController(
         @Valid @RequestBody request: SubmitAttemptRequest,
     ): AttemptResultResponse = publicAttemptService.submitAttempt(token, request)
 
-    @GetMapping("/attempts/{attemptId}")
-    fun getAttemptResult(@PathVariable attemptId: Long): AttemptResultResponse =
-        publicAttemptService.getAttemptResult(attemptId)
+    @GetMapping("/results/{resultToken}")
+    fun getAttemptResult(@PathVariable resultToken: String): AttemptResultResponse =
+        publicAttemptService.getAttemptResult(resultToken)
 }
