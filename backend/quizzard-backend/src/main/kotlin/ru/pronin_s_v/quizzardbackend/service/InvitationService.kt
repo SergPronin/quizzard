@@ -8,14 +8,13 @@ import ru.pronin_s_v.quizzardbackend.dto.invitation.InvitationResponse
 import ru.pronin_s_v.quizzardbackend.exception.QuizNotFoundException
 import ru.pronin_s_v.quizzardbackend.repository.InvitationRepository
 import ru.pronin_s_v.quizzardbackend.repository.QuizRepository
-import ru.pronin_s_v.quizzardbackend.repository.UserRepository
 import java.util.UUID
 
 @Service
 class InvitationService(
     private val invitationRepository: InvitationRepository,
     private val quizRepository: QuizRepository,
-    private val userRepository: UserRepository,
+    private val currentUserService: CurrentUserService,
     @Value("\${app.invitation.base-url}") private val invitationBaseUrl: String,
 ) {
 
@@ -37,6 +36,5 @@ class InvitationService(
         )
     }
 
-    private fun getCurrentUser() =
-        SecurityHelper.getCurrentUser(userRepository)
+    private fun getCurrentUser() = currentUserService.getCurrentUser()
 }

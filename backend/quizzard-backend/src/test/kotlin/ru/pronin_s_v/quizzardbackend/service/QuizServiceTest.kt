@@ -23,7 +23,6 @@ import ru.pronin_s_v.quizzardbackend.dto.quiz.QuestionRequest
 import ru.pronin_s_v.quizzardbackend.exception.InvalidQuizStructureException
 import ru.pronin_s_v.quizzardbackend.exception.QuizNotFoundException
 import ru.pronin_s_v.quizzardbackend.repository.QuizRepository
-import ru.pronin_s_v.quizzardbackend.repository.UserRepository
 import java.util.Optional
 
 @ExtendWith(MockitoExtension::class)
@@ -33,7 +32,7 @@ class QuizServiceTest {
     private lateinit var quizRepository: QuizRepository
 
     @Mock
-    private lateinit var userRepository: UserRepository
+    private lateinit var currentUserService: CurrentUserService
 
     @InjectMocks
     private lateinit var quizService: QuizService
@@ -48,7 +47,7 @@ class QuizServiceTest {
     @Test
     fun `create saves quiz with questions`() {
         loginAs(owner.email)
-        whenever(userRepository.findByEmail(owner.email)).thenReturn(Optional.of(owner))
+        whenever(currentUserService.getCurrentUser()).thenReturn(owner)
         whenever(quizRepository.save(any())).thenAnswer { invocation ->
             val source = invocation.getArgument<Quiz>(0)
             val savedQuiz = Quiz(
@@ -109,7 +108,7 @@ class QuizServiceTest {
     @Test
     fun `getById throws when quiz not found for owner`() {
         loginAs(owner.email)
-        whenever(userRepository.findByEmail(owner.email)).thenReturn(Optional.of(owner))
+        whenever(currentUserService.getCurrentUser()).thenReturn(owner)
         whenever(quizRepository.findByIdAndOwnerId(99L, 1L)).thenReturn(Optional.empty())
 
         assertThrows(QuizNotFoundException::class.java) {

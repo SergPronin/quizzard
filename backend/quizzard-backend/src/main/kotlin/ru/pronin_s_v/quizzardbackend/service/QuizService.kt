@@ -16,13 +16,13 @@ import ru.pronin_s_v.quizzardbackend.dto.quiz.UpdateQuizRequest
 import ru.pronin_s_v.quizzardbackend.exception.InvalidQuizStructureException
 import ru.pronin_s_v.quizzardbackend.exception.QuizNotFoundException
 import ru.pronin_s_v.quizzardbackend.repository.QuizRepository
-import ru.pronin_s_v.quizzardbackend.repository.UserRepository
 import java.time.LocalDateTime
+import java.util.UUID
 
 @Service
 class QuizService(
     private val quizRepository: QuizRepository,
-    private val userRepository: UserRepository,
+    private val currentUserService: CurrentUserService,
 ) {
 
     @Transactional(readOnly = true)
@@ -62,8 +62,7 @@ class QuizService(
         quizRepository.delete(quiz)
     }
 
-    private fun getCurrentUser(): User =
-        SecurityHelper.getCurrentUser(userRepository)
+    private fun getCurrentUser(): User = currentUserService.getCurrentUser()
 
     private fun findOwnedQuiz(id: Long): Quiz {
         val ownerId = getCurrentUser().id!!
