@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { quizzesApi } from '../api/quizzes'
 import type { QuestionRequest } from '../types/api'
@@ -16,7 +16,8 @@ const emptyQuestion = (): QuestionRequest => ({
 
 export function QuizEditPage() {
   const { id } = useParams()
-  const isNew = id === 'new'
+  const location = useLocation()
+  const isNew = location.pathname.endsWith('/new')
   const quizId = isNew ? null : Number(id)
   const navigate = useNavigate()
 

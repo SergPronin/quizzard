@@ -106,6 +106,26 @@ class QuizServiceTest {
     }
 
     @Test
+    fun `create throws when question has no correct answer`() {
+        val request = CreateQuizRequest(
+            title = "Bad quiz",
+            questions = listOf(
+                QuestionRequest(
+                    text = "Question?",
+                    options = listOf(
+                        AnswerOptionRequest(text = "A", isCorrect = false),
+                        AnswerOptionRequest(text = "B", isCorrect = false),
+                    ),
+                ),
+            ),
+        )
+
+        assertThrows(InvalidQuizStructureException::class.java) {
+            quizService.create(request)
+        }
+    }
+
+    @Test
     fun `getById throws when quiz not found for owner`() {
         loginAs(owner.email)
         whenever(currentUserService.getCurrentUser()).thenReturn(owner)
