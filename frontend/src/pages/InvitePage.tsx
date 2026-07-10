@@ -8,9 +8,11 @@ export function InvitePage() {
   const { id } = useParams()
   const quizId = Number(id)
   const [copied, setCopied] = useState(false)
+  const [recipientEmail, setRecipientEmail] = useState('')
 
   const mutation = useMutation({
-    mutationFn: () => invitationsApi.create(quizId),
+    mutationFn: () =>
+      invitationsApi.create(quizId, recipientEmail.trim() || undefined),
   })
 
   const copyLink = async (link: string) => {
@@ -24,6 +26,16 @@ export function InvitePage() {
       <Link to="/">← Назад</Link>
       <h1>Приглашение</h1>
       <p>Создайте одноразовую ссылку для прохождения теста.</p>
+
+      <label>
+        Email получателя (необязательно)
+        <input
+          type="email"
+          value={recipientEmail}
+          onChange={(e) => setRecipientEmail(e.target.value)}
+          placeholder="guest@example.com"
+        />
+      </label>
 
       <button
         type="button"
@@ -43,6 +55,9 @@ export function InvitePage() {
           <button type="button" onClick={() => copyLink(mutation.data.link)}>
             {copied ? 'Скопировано!' : 'Копировать'}
           </button>
+          {mutation.data.emailSent && (
+            <p className="hint">Приглашение отправлено на {recipientEmail}.</p>
+          )}
           <p className="hint">Ссылка одноразовая — после прохождения перестанет работать.</p>
         </div>
       )}

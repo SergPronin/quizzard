@@ -1,11 +1,15 @@
 services:
   postgres:
     image: postgres:17
-
     environment:
       POSTGRES_DB: quizzard
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-
     ports:
       - "5435:5432"
+
+  mailhog:
+    image: mailhog/mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"

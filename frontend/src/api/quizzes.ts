@@ -38,9 +38,12 @@ export const attemptsApi = {
 }
 
 export const invitationsApi = {
-  create: (quizId: number) =>
-    apiFetch<{ token: string; link: string; createdAt: string }>(
+  create: (quizId: number, recipientEmail?: string) =>
+    apiFetch<{ token: string; link: string; createdAt: string; emailSent: boolean }>(
       `/api/quizzes/${quizId}/invitations`,
-      { method: 'POST' },
+      {
+        method: 'POST',
+        body: JSON.stringify(recipientEmail ? { recipientEmail } : {}),
+      },
     ),
 }

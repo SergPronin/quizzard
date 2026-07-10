@@ -1,5 +1,6 @@
 package ru.pronin_s_v.quizzardbackend.service
 
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import ru.pronin_s_v.quizzardbackend.domain.entity.Attempt
@@ -26,6 +27,8 @@ import java.time.LocalDateTime
 class PublicAttemptService(
     private val invitationRepository: InvitationRepository,
     private val attemptRepository: AttemptRepository,
+    private val emailService: EmailService,
+    @Value("\${app.invitation.result-base-url}") private val resultBaseUrl: String,
 ) {
 
     @Transactional(readOnly = true)
@@ -86,6 +89,15 @@ class PublicAttemptService(
         invitation.usedAt = LocalDateTime.now()
 
         val savedAttempt = attemptRepository.save(attempt)
+        request.participantEmail?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }?.let { email ->
+            emailService.sendResult(
+                to = email,
+                quizTitle = quiz.title,
+                correctCount = correctCount,
+                totalCount = questions.size,
+                resultLink = "$resultBaseUrl/${savedAttempt.resultToken}",
+            )
+        }
         return savedAttempt.toResultResponse()
     }
 

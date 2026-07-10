@@ -1,10 +1,10 @@
 package ru.pronin_s_v.quizzardbackend.service
 
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
-import org.mockito.InjectMocks
 import org.mockito.Mock
 import org.mockito.junit.jupiter.MockitoExtension
 import org.mockito.kotlin.any
@@ -33,10 +33,22 @@ class PublicAttemptServiceTest {
     @Mock
     private lateinit var attemptRepository: AttemptRepository
 
-    @InjectMocks
+    @Mock
+    private lateinit var emailService: EmailService
+
     private lateinit var publicAttemptService: PublicAttemptService
 
     private val owner = User(id = 1L, email = "owner@test.com", passwordHash = "hash")
+
+    @BeforeEach
+    fun setUp() {
+        publicAttemptService = PublicAttemptService(
+            invitationRepository,
+            attemptRepository,
+            emailService,
+            "http://localhost:5173/result",
+        )
+    }
 
     @Test
     fun `submit scores answers and marks invitation used`() {
