@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/quizzard
+    username: postgres
+    password: postgres
+
+  mail:
+    host: mailhog
+    port: 1025
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000
+  invitation:
+    base-url: http://localhost:5173/take
+    result-base-url: http://localhost:5173/result

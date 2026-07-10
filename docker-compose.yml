@@ -13,3 +13,13 @@ services:
     ports:
       - "1025:1025"
       - "8025:8025"
+
+  backend:
+    build: ./backend/quizzard-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - postgres
+      - mailhog
