@@ -11,12 +11,16 @@ import org.mockito.kotlin.any
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.springframework.security.authentication.AuthenticationManager
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
 import org.springframework.security.crypto.password.PasswordEncoder
 import ru.pronin_s_v.quizzardbackend.domain.entity.User
+import ru.pronin_s_v.quizzardbackend.dto.auth.LoginRequest
 import ru.pronin_s_v.quizzardbackend.dto.auth.RegisterRequest
 import ru.pronin_s_v.quizzardbackend.exception.EmailAlreadyExistsException
+import ru.pronin_s_v.quizzardbackend.exception.InvalidCredentialsException
 import ru.pronin_s_v.quizzardbackend.repository.UserRepository
 import ru.pronin_s_v.quizzardbackend.security.JwtService
+import java.util.Optional
 
 @ExtendWith(MockitoExtension::class)
 class AuthServiceTest {
@@ -51,6 +55,30 @@ class AuthServiceTest {
         assertEquals("jwt-token", response.token)
         assertEquals("test@example.com", response.email)
         verify(userRepository).save(any())
+    }
+
+    @Test
+    fun `login returns token for valid credentials`() {
+        val user = User(id = 1L, email = "test@example.com", passwordHash = "hash")
+        whenever(authenticationManager.authenticate(any())).thenReturn(
+            UsernamePasswordAuthenticationToken("test@example.com", null, emptyList()),
+        )
+        whenever(userRepository.findByEmail("test@example.com")).thenReturn(Optional.of(user))
+        whenever(jwtService.generateToken("test@example.com", 1L)).thenReturn("jwt-token")
+
+        val response = authService.login(LoginRequest(email = "test@example.com", password = "password123"))
+
+        assertEquals("jwt-token", response.token)
+        assertEquals("test@example.com", response.email)
+    }
+
+    @Test
+    fun `login throws for invalid credentials`() {
+        whenever(authenticationManager.authenticate(any())).thenThrow(RuntimeException("bad creds"))
+
+        assertThrows(InvalidCredentialsException::class.java) {
+            authService.login(LoginRequest(email = "test@example.com", password = "wrong"))
+        }
     }
 
     @Test

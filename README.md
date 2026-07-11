@@ -10,15 +10,18 @@
 
 ## Запуск
 
-### 1. База данных
+### Инфраструктура
 
 ```bash
-docker compose up -d
+docker compose up -d postgres mailhog
 ```
 
-PostgreSQL: `localhost:5435`, БД `quizzard`, пользователь/пароль `postgres`/`postgres`.
+| Сервис     | Адрес                      | Учётные данные      |
+|------------|----------------------------|---------------------|
+| PostgreSQL | `localhost:5435`           | `postgres` / `postgres` |
+| MailHog UI | http://localhost:8025    | —                   |
 
-### 2. Backend
+### Backend
 
 ```bash
 cd backend/quizzard-backend
@@ -27,7 +30,7 @@ cd backend/quizzard-backend
 
 API: http://localhost:8080
 
-### 3. Frontend
+### Frontend
 
 ```bash
 cd frontend
@@ -37,9 +40,25 @@ npm run dev
 
 UI: http://localhost:5173
 
-## Тесты backend
+## Docker (backend)
+
+```bash
+docker compose up -d --build
+```
+
+Запускаются: PostgreSQL, MailHog, backend (`:8080`).  
+Frontend — отдельно (`npm run dev`).
+
+## Тесты
 
 ```bash
 cd backend/quizzard-backend
 ./gradlew test
 ```
+
+## Email
+
+SMTP: MailHog (`localhost:1025`).
+
+- Приглашение — при указании `recipientEmail` в `POST /api/quizzes/{id}/invitations`
+- Результат — при указании `participantEmail` в `POST /api/public/invitations/{token}/submit`
